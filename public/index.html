@@ -1,77 +1,81 @@
 <!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Basit Sesli Sohbet</title>
-  <link rel="stylesheet" href="/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discord Benzeri Ses Odaları</title>
+  <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <div class="app">
-    <h1>Sesli Sohbet Odaları</h1>
+  <div id="app">
+    <!-- Sol: Discord sunucuları -->
+    <aside class="serverbar">
+      <button class="server-btn active" data-server="server1" title="Server A">A</button>
+      <button class="server-btn" data-server="server2" title="Server B">B</button>
+      <button class="server-btn" data-server="server3" title="Server C">C</button>
+    </aside>
 
-    <div class="card">
-      <label>Oda adı</label>
-      <div class="row">
-        <input id="roomInput" placeholder="ör. genel" />
-        <button id="joinBtn">Katıl</button>
-        <button id="leaveBtn" disabled>Ayrıl</button>
+    <!-- Orta: Seçilen sunucunun kanal/odaları ve ses paneli -->
+    <aside class="sidebar">
+      <div class="current-room">
+        <div class="row">
+          <h2 id="currentRoomName">-</h2>
+          <button id="roomSettingsBtn" class="icon-btn" title="Oda ayarları">⚙️</button>
+        </div>
+        <div class="sub" id="currentRoomLabel">-</div>
       </div>
-    </div>
 
-    <div class="card">
-      <div class="row">
-        <div class="col">
-          <label for="micSelect">Mikrofon</label>
+      <div class="channels-block">
+        <h3 id="serverTitle">Server A Kanalları</h3>
+        <div id="channelList" class="channel-list">
+          <!-- client.js, server seçimine göre doldurur -->
+        </div>
+      </div>
+
+      <div class="voice-panel">
+        <div class="controls">
+          <button id="muteBtn" title="Mikrofon" disabled>🎤</button>
+          <button id="shareBtn" title="Ekran paylaş" disabled>🖥️ Ekran Paylaş</button>
+          <button id="leaveBtn" class="danger" title="Odadan çık" disabled>🚪 Ayrıl</button>
+        </div>
+        <div class="row gap">
+          <label>Mic:</label>
           <select id="micSelect"></select>
         </div>
-        <div class="col">
-          <label>Bit hızı</label>
-          <div class="row">
-            <label class="radio"><input type="radio" name="br" value="64000" checked /> 64 kbps</label>
-            <label class="radio"><input type="radio" name="br" value="96000" /> 96 kbps</label>
-            <label class="radio"><input type="radio" name="br" value="128000" /> 128 kbps</label>
-            <label class="radio"><input type="radio" name="br" value="192000" /> 192 kbps</label>
-          </div>
-          <div class="row" style="margin-top: 8px;">
-            <label class="radio"><input type="checkbox" id="musicModeChk" /> Müzik modu (stereo, işlemeler kapalı)</label>
-          </div>
+        <div class="row gap">
+          <label>Paylaşım:</label>
+          <input type="checkbox" id="shareAudioChk" /> Ses
+          <select id="shareResSel">
+            <option value="720">720p</option>
+            <option value="1080" selected>1080p</option>
+          </select>
+          <select id="shareFpsSel">
+            <option value="30">30fps</option>
+            <option value="60" selected>60fps</option>
+          </select>
         </div>
-        <div class="col">
-          <label>Sustur</label>
-          <button id="muteBtn" class="secondary" disabled>🔇 Sustur</button>
+        <div class="row gap">
+          <label><input type="checkbox" id="musicModeChk" /> Müzik modu</label>
+          <span id="bitrateBadge" class="badge">128 kbps</span>
         </div>
-        <div class="col">
-          <label>Ekran Paylaşımı</label>
-          <div class="row" style="gap:8px; align-items:center; flex-wrap:wrap;">
-            <button id="shareBtn" disabled>🖥️ Ekran Paylaş</button>
-            <label class="radio"><input type="checkbox" id="shareAudioChk" /> Ekran sesini ilet</label>
-            <label>Çözünürlük</label>
-            <select id="shareResSel">
-              <option value="480">480p</option>
-              <option value="720" selected>720p</option>
-              <option value="1080">1080p</option>
-            </select>
-            <label>FPS</label>
-            <select id="shareFpsSel">
-              <option value="30" selected>30 fps</option>
-              <option value="60">60 fps</option>
-            </select>
-          </div>
-        </div>
+        <div id="voiceStatus" class="voice-status">Ses bağlantısı bekleniyor</div>
       </div>
-    </div>
 
-    <div class="card">
-      <h3>Odadakiler</h3>
-      <div id="peers" class="peers"></div>
-    </div>
+      <div class="members">
+        <h3>Üyeler</h3>
+        <div id="memberList" class="member-list"></div>
+      </div>
+    </aside>
 
-    <div class="card">
-      <h3>Paylaşımlar</h3>
+    <!-- Sağ: içerik (ekran paylaşımları veya avatarlar) -->
+    <main class="content">
       <div id="screens" class="screens"></div>
-    </div>
+      <div id="avatars" class="avatars-grid"></div>
+    </main>
   </div>
+
+  <!-- Hidden room input (client.js kullanıyor) -->
+  <input id="roomInput" type="text" value="genel" style="display:none" />
 
   <script src="/client.js"></script>
 </body>

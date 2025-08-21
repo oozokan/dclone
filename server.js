@@ -47,7 +47,12 @@ function handleSSE(req, res, room, clientId) {
     'Cache-Control': 'no-cache',
     Connection: 'keep-alive',
     'Access-Control-Allow-Origin': '*',
+    'X-Accel-Buffering': 'no', // for nginx
   });
+  // hint reconnect delay for EventSource
+  try { res.write('retry: 5000\n'); } catch {}
+  try { req.socket.setKeepAlive(true, 60000); } catch {}
+  try { res.setTimeout(0); } catch {}
 
   // Heartbeat to keep connection alive through proxies
   const ping = setInterval(() => {
@@ -72,9 +77,8 @@ function handleSSE(req, res, room, clientId) {
     sendSSE(c.res, 'peer-joined', { id: clientId });
   }
 
-  req.on('close', () => {
+  const cleanup = () => {
     clearInterval(ping);
-    // Remove client and notify others
     const rr = rooms.get(room);
     if (rr) {
       rr.clients.delete(clientId);
@@ -83,7 +87,12 @@ function handleSSE(req, res, room, clientId) {
       }
       if (rr.clients.size === 0) rooms.delete(room);
     }
-  });
+  };
+
+  req.on('close', cleanup);
+  req.on('error', cleanup);
+  res.on?.('close', cleanup);
+  res.on?.('error', cleanup);
 }
 
 function readJsonBody(req) {
@@ -149,6 +158,12 @@ const server = http.createServer(async (req, res) => {
   // Static files
   return serveStatic(req, res);
 });
+
+// Relax timeouts for long-lived SSE
+try { server.requestTimeout = 0; } catch {}
+try { server.timeout = 0; } catch {}
+try { server.keepAliveTimeout = 2 * 60 * 60 * 1000; } catch {} // 2 hours
+try { server.headersTimeout = 2 * 60 * 60 * 1000; } catch {}
 
 server.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
