@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Basit Sesli Sohbet</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <h1>Sesli Sohbet Odaları</h1>
+
+    <div class="card">
+      <label>Oda adı</label>
+      <div class="row">
+        <input id="roomInput" placeholder="ör. genel" />
+        <button id="joinBtn">Katıl</button>
+        <button id="leaveBtn" disabled>Ayrıl</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="col">
+          <label for="micSelect">Mikrofon</label>
+          <select id="micSelect"></select>
+        </div>
+        <div class="col">
+          <label>Bit hızı</label>
+          <div class="row">
+            <label class="radio"><input type="radio" name="br" value="64000" checked /> 64 kbps</label>
+            <label class="radio"><input type="radio" name="br" value="96000" /> 96 kbps</label>
+            <label class="radio"><input type="radio" name="br" value="128000" /> 128 kbps</label>
+            <label class="radio"><input type="radio" name="br" value="192000" /> 192 kbps</label>
+          </div>
+          <div class="row" style="margin-top: 8px;">
+            <label class="radio"><input type="checkbox" id="musicModeChk" /> Müzik modu (stereo, işlemeler kapalı)</label>
+          </div>
+        </div>
+        <div class="col">
+          <label>Sustur</label>
+          <button id="muteBtn" class="secondary" disabled>🔇 Sustur</button>
+        </div>
+        <div class="col">
+          <label>Ekran Paylaşımı</label>
+          <div class="row" style="gap:8px; align-items:center; flex-wrap:wrap;">
+            <button id="shareBtn" disabled>🖥️ Ekran Paylaş</button>
+            <label class="radio"><input type="checkbox" id="shareAudioChk" /> Ekran sesini ilet</label>
+            <label>Çözünürlük</label>
+            <select id="shareResSel">
+              <option value="480">480p</option>
+              <option value="720" selected>720p</option>
+              <option value="1080">1080p</option>
+            </select>
+            <label>FPS</label>
+            <select id="shareFpsSel">
+              <option value="30" selected>30 fps</option>
+              <option value="60">60 fps</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Odadakiler</h3>
+      <div id="peers" class="peers"></div>
+    </div>
+
+    <div class="card">
+      <h3>Paylaşımlar</h3>
+      <div id="screens" class="screens"></div>
+    </div>
+  </div>
+
+  <script src="/client.js"></script>
+</body>
+</html>
